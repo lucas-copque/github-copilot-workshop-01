@@ -1,79 +1,91 @@
 # GitHub Copilot Workshop
 
-Este repositório foi criado para apoiar palestras, treinamentos e sessões hands-on sobre uso prático de GitHub Copilot em projetos Java/Spring Boot. A ideia é demonstrar, em um mesmo ambiente, como o copiloto pode acelerar tarefas de modelagem, refatoração, testes, análise de incidentes e documentação técnica sem esconder o contexto de negócio.
+Aplicação Java com Spring Boot criada por **Lucas Copque** para demonstrar, na prática, como o GitHub Copilot pode apoiar o desenvolvimento de software em projetos reais.
 
-## Objetivo do workshop
+O projeto reúne desafios independentes sobre requisitos, APIs, persistência, testes, refatoração, segurança e resolução de incidentes. Ele foi desenvolvido para servir como laboratório aberto de experimentação, aprendizagem e discussão técnica — sem representar uma aplicação pronta para produção.
 
-- Mostrar como usar Copilot para transformar requisitos vagos em código funcional em pouco tempo;
-- Exercitar prompts de qualidade para obter respostas mais úteis e menos genéricas;
-- Treinar revisão crítica de código gerado, com foco em qualidade, legibilidade e riscos;
-- Demonstrar como a produtividade aumenta quando o time combina IA com arquitetura, testes e critérios de negócio.
+## Para que o projeto é utilizado
 
-## Tecnologias do projeto
+Este repositório pode ser usado para:
+
+- experimentar prompts e comparar diferentes abordagens de geração de código;
+- validar o resultado produzido por IA antes de incorporá-lo a uma solução;
+- praticar evolução de APIs e integração com Spring Data JPA;
+- exercitar criação e revisão de testes automatizados;
+- analisar problemas de segurança, arquitetura e qualidade;
+- estudar refatoração, modelagem de regras de negócio e resposta a incidentes.
+
+Os desafios mostram como a produtividade com IA depende de contexto claro, critérios verificáveis e revisão humana cuidadosa.
+
+## O que o projeto oferece
+
+- Laboratório com desafios organizados em módulos independentes;
+- Cenários didáticos de domínios variados em Java e Spring Boot;
+- API REST documentada com OpenAPI/Swagger;
+- Banco de dados H2 em memória para execução local;
+- Exemplos de testes, integração, validação e persistência;
+- Simulação de incidente em ambiente de alto tráfego;
+- Documentação técnica de arquitetura e decisões;
+- Prompts e cenários voltados à revisão crítica de código gerado por IA.
+
+Os defeitos e limitações encontrados nos desafios são intencionais. Eles existem para tornar visíveis os riscos de aceitar código automatizado sem validação.
+
+## Stack tecnológica
 
 - Java 21
 - Spring Boot 3.5
 - Maven
 - Spring Web
 - Spring Data JPA
-- Validation
+- Bean Validation
 - H2 Database
 - OpenAPI/Swagger
 - Lombok
 - JUnit 5, Mockito e Testcontainers
 
-## Estrutura do projeto
+## Começando
 
-- `src/main/java/com/company/workshop` — aplicação principal e desafios organizados por pacote;
-- `challenge01` a `challenge09` — exercícios didáticos com objetivos específicos;
-- `finalwarroom` — simulação executiva de crise em ambiente de produção;
-- `docs/` — documentação de arquitetura e apoio à condução do treinamento.
+### Pré-requisitos
 
-## Fluxo de execução
+- JDK 21
+- Maven 3.9 ou superior
+
+### Execução
 
 ```bash
 mvn clean verify
 mvn spring-boot:run
 ```
 
-Após iniciar a aplicação:
+Aplicação disponível em:
 
 - API: `http://localhost:8080`
 - Swagger UI: `http://localhost:8080/swagger-ui.html`
 - H2 Console: `http://localhost:8080/h2-console`
 
-## Agenda sugerida (2h45)
+> Os dados são fictícios e mantidos somente em memória. Credenciais e informações presentes no projeto são exemplos didáticos, não dados reais ou privados.
 
-- 00:00–00:15 — contexto, objetivos e baseline
-- 00:15–00:35 — desafios 1 e 2
-- 00:35–01:00 — desafios 3 e 4
-- 01:00–01:25 — desafios 5 e 6
-- 01:25–01:55 — desafios 7 e 8
-- 01:55–02:20 — desafio 9
-- 02:20–02:45 — war room, relatório executivo e retrospectiva
+## Estrutura do repositório
 
-## Dinâmica aplicada
+- `src/main/java/com/company/workshop/challenge01` a `challenge09`: desafios técnicos independentes;
+- `src/main/java/com/company/workshop/finalwarroom`: simulação de incidentes e tomada de decisão;
+- `src/main/java/com/company/workshop`: aplicação Spring Boot principal;
+- `src/test`: verificações automatizadas;
+- `docs`: arquitetura, cenários e material de apoio técnico.
 
-Cada pacote funciona como um mini-desafio isolado, com um contexto de negócio e uma intenção pedagógica clara:
+## Segurança e privacidade
 
-- melhorar prompts e clareza de requisitos;
-- evoluir APIs e persistência;
-- automatizar testes;
-- refatorar código legado;
-- revisar bugs e potenciais falhas;
-- resolver incidentes e propor melhorias arquiteturais.
+Antes de utilizar, adaptar ou publicar o projeto, revise especialmente os módulos didáticos que simulam autenticação, senhas, pagamentos ou dados pessoais. Algumas implementações são deliberadamente simplificadas e não devem ser reutilizadas em sistemas de produção sem alterações adequadas.
 
-O valor principal não está somente em gerar código, mas em orientar o participante a perguntar melhor, validar melhor e iterar melhor com o Copilot.
+Não são esperados tokens, arquivos de ambiente, chaves privadas ou credenciais reais neste repositório.
 
-## Como conduzir a palestra
+## Contribuições
 
-1. Apresente o cenário geral da aplicação e explique que cada desafio é um caso realista.
-2. Peça para o time tentar resolver o problema antes de solicitar ajuda ao Copilot.
-3. Compare resultados gerados por diferentes prompts.
-4. Reforce a necessidade de revisão humana para validar regras de negócio, arquitetura e segurança.
-5. Use os desafios como gatilhos para discussão sobre qualidade, manutenção e decisão técnica.
+Contribuições são bem-vindas. Sugestões de melhorias podem incluir novos cenários, testes, documentação, correções de segurança didática e exemplos de prompts.
 
-## Observação
+Antes de enviar uma contribuição, confirme que ela não contém dados pessoais, credenciais, URLs internas ou informações privadas.
 
-Os defeitos e limitações presentes no projeto são intencionais e didáticos. O objetivo é ensinar contexto e melhoria contínua, não reproduzir código de produção sem revisão crítica.
+## Autoria
+
+Conteúdo criado e mantido por **Lucas Copque**.
 
