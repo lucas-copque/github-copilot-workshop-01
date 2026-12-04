@@ -16,7 +16,7 @@ produção — ele existe apenas para leitura e comparação em teste.
 
 - `AddressBookOperations` — contrato: `add`, `findByCity`, `removeCity`, `normalize`.
 - `UnsafeAddressBookService` — **v1**, não é bean Spring.
-- `SafeAddressBookService` — **v2**, bean real usado por `AddressController`.
+- `SafeAddressBookService` — **v2**, implementação registrada como bean Spring.
 
 ## Diagnóstico (causa raiz)
 

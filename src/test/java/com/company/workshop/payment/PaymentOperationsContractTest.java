@@ -1,5 +1,11 @@
 package com.company.workshop.payment;
 
+import com.company.workshop.payment.integration.SimulatedInvoiceGateway;
+import com.company.workshop.payment.model.PaymentReport;
+import com.company.workshop.payment.model.PaymentStatus;
+import com.company.workshop.payment.service.BadPaymentService;
+import com.company.workshop.payment.service.PaymentOperations;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 

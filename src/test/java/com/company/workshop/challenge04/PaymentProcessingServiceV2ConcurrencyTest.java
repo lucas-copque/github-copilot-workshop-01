@@ -1,5 +1,11 @@
 package com.company.workshop.challenge04;
 
+import com.company.workshop.challenge04.integration.PaymentGatewayClient;
+import com.company.workshop.challenge04.model.PaymentEntity;
+import com.company.workshop.challenge04.repository.PaymentRepository;
+import com.company.workshop.challenge04.service.IdempotentPaymentService;
+import com.company.workshop.challenge04.service.PaymentProcessingService;
+
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyDouble;
 import static org.mockito.ArgumentMatchers.anyString;

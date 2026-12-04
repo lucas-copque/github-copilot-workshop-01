@@ -1,5 +1,10 @@
 package com.company.workshop.challenge01;
 
+import com.company.workshop.challenge01.model.UserEntity;
+import com.company.workshop.challenge01.repository.UserRepository;
+import com.company.workshop.challenge01.service.AuthenticationService;
+import com.company.workshop.challenge01.service.PlaintextAuthenticationService;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.Mockito.mock;

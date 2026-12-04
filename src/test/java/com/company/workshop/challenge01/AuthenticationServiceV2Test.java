@@ -1,5 +1,11 @@
 package com.company.workshop.challenge01;
 
+import com.company.workshop.challenge01.model.UserEntity;
+import com.company.workshop.challenge01.repository.UserRepository;
+import com.company.workshop.challenge01.service.AuthenticationService;
+import com.company.workshop.challenge01.service.HashedAuthenticationService;
+import com.company.workshop.challenge01.service.PasswordHasher;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;

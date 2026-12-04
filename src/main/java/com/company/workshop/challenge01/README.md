@@ -16,7 +16,7 @@ Spring (`@Service`), então o comportamento vulnerável nunca roda em produção
 
 - `AuthenticationService` — contrato: `authenticate(username, password)`.
 - `PlaintextAuthenticationService` — **v1**, não é bean Spring.
-- `HashedAuthenticationService` — **v2**, bean real usado por `UserController`.
+- `HashedAuthenticationService` — **v2**, implementação registrada como bean Spring.
 
 ## Diagnóstico (causa raiz)
 

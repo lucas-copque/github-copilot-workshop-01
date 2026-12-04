@@ -9,8 +9,9 @@ a um gateway **simulado**; pagamentos recusados não geram nota. Não há contro
 cobrança, comunicação externa nem emissão fiscal real. A persistência usa o H2
 já configurado no projeto.
 
-- `PaymentOperations`: contrato do registro e do relatório.
-- `BadPaymentService`: v1 propositalmente ruim, com pontos de melhoria no Javadoc.
+- `service/PaymentOperations`: contrato do registro e do relatório.
+- `service/BadPaymentService`: v1 propositalmente ruim, com pontos de melhoria no Javadoc.
+- `model`, `repository` e `integration`: classes organizadas por responsabilidade.
 - `PaymentOperationsContractTest`: verifica o comportamento pela interface.
 - `BadPaymentServiceQueryTest`: evidencia o N+1 contando SQL real do Hibernate.
 - `InvoiceGateway` e `SimulatedInvoiceGateway`: contrato fiscal e simulador de sucesso.

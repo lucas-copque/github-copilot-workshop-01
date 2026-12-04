@@ -17,7 +17,7 @@ existe apenas para leitura e comparação em teste.
 
 - `VehicleQueryService` — contrato: `search(owner)`, `details()`.
 - `NPlusOneVehicleQueryService` — **v1**, não é bean Spring.
-- `OptimizedVehicleQueryService` — **v2**, bean real usado por `VehicleController`.
+- `OptimizedVehicleQueryService` — **v2**, implementação registrada como bean Spring.
 
 ## Diagnóstico (causa raiz)
 

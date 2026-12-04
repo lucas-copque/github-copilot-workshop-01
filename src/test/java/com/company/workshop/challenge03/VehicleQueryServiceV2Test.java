@@ -1,5 +1,10 @@
 package com.company.workshop.challenge03;
 
+import com.company.workshop.challenge03.model.VehicleEntity;
+import com.company.workshop.challenge03.repository.VehicleRepository;
+import com.company.workshop.challenge03.service.OptimizedVehicleQueryService;
+import com.company.workshop.challenge03.service.VehicleQueryService;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.anyLong;
 import static org.mockito.Mockito.mock;

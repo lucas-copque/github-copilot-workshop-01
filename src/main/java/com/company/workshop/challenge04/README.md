@@ -18,7 +18,7 @@ ele existe apenas para leitura e comparação em teste.
 
 - `PaymentProcessingService` — contrato: `pay(externalId, amount)`.
 - `RacyPaymentService` — **v1**, não é bean Spring.
-- `IdempotentPaymentService` — **v2**, bean real usado por `PaymentController`.
+- `IdempotentPaymentService` — **v2**, implementação registrada como bean Spring.
 
 ## Diagnóstico (causa raiz)
 

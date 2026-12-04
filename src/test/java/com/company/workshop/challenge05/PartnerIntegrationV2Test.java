@@ -1,5 +1,10 @@
 package com.company.workshop.challenge05;
 
+import com.company.workshop.challenge05.integration.LeadIntegrationGateway;
+import com.company.workshop.challenge05.integration.NotificationGateway;
+import com.company.workshop.challenge05.service.PartnerIntegration;
+import com.company.workshop.challenge05.service.ResilientPartnerIntegration;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.Mockito.mock;

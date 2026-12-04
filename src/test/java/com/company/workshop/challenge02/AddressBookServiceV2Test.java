@@ -1,5 +1,9 @@
 package com.company.workshop.challenge02;
 
+import com.company.workshop.challenge02.model.Address;
+import com.company.workshop.challenge02.service.AddressBookOperations;
+import com.company.workshop.challenge02.service.SafeAddressBookService;
+
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
