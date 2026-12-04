@@ -68,7 +68,7 @@ Aplicação disponível em:
 ## Estrutura do repositório
 
 - `src/main/java/com/company/workshop/challenge01` a `challenge05`: desafios técnicos independentes. Cada um define uma interface de contrato com duas implementações lado a lado — uma v1 (sem apoio de IA, com o problema original) e uma v2 (com apoio de IA, registrada como bean Spring e efetivamente usada pela aplicação) — e testes que comparam os indicadores de cada versão;
-- `src/main/java/com/company/workshop/finalwarroom`: simulação de incidentes e tomada de decisão;
+- `src/main/java/com/company/workshop/payment`: exercício ao vivo de pagamentos simulados, integração fiscal simulada, v1 propositalmente problemática e prompt para criar a v2;
 - `src/main/java/com/company/workshop`: aplicação Spring Boot principal;
 - `src/test`: verificações automatizadas;
 - `docs`: arquitetura, cenários e material de apoio técnico.
@@ -88,4 +88,3 @@ Antes de enviar uma contribuição, confirme que ela não contém dados pessoais
 ## Autoria
 
 Conteúdo criado e mantido por **Lucas Copque**.
-
