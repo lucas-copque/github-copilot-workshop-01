@@ -10,14 +10,12 @@ import com.company.workshop.payment.service.BadPaymentService;
 import com.company.workshop.payment.service.PaymentOperations;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.doThrow;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import java.math.BigDecimal;
@@ -25,10 +23,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.orm.jpa.DataJpaTest;
 import org.springframework.context.annotation.Import;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.transaction.annotation.Propagation;
 import org.springframework.transaction.annotation.Transactional;
@@ -40,6 +40,7 @@ import org.springframework.transaction.annotation.Transactional;
 @DataJpaTest
 @Import(BadPaymentService.class)
 @Transactional(propagation = Propagation.NOT_SUPPORTED)
+@DisplayName("Payment v1 (sem IA) — integração fiscal deixa inconsistências após falhas")
 class BadPaymentInvoiceIntegrationTest {
 
     @Autowired
@@ -47,6 +48,9 @@ class BadPaymentInvoiceIntegrationTest {
 
     @Autowired
     private WorkshopPaymentRepository repository;
+
+    @Autowired
+    private JdbcTemplate jdbcTemplate;
 
     @MockitoBean
     private InvoiceGateway invoiceGateway;
@@ -57,25 +61,7 @@ class BadPaymentInvoiceIntegrationTest {
     }
 
     @Test
-    void approvedPaymentRequestsInvoiceWithPersistedId() {
-        BigDecimal amount = new BigDecimal("25.50");
-        when(invoiceGateway.issue(any(), any(), any())).thenReturn(new InvoiceReceipt("nota-1"));
-        WorkshopPayment payment = payments.recordPayment("ana", amount, PaymentStatus.APPROVED);
-
-        assertNotNull(payment.getId());
-        assertEquals(1, repository.count());
-        verify(invoiceGateway).issue(payment.getId(), "ana", amount);
-    }
-
-    @Test
-    void declinedPaymentDoesNotRequestInvoice() {
-        payments.recordPayment("ana", new BigDecimal("25.50"), PaymentStatus.DECLINED);
-
-        assertEquals(1, repository.count());
-        verifyNoInteractions(invoiceGateway);
-    }
-
-    @Test
+    @DisplayName("Indicador ruim: recusa fiscal deixa pagamento aprovado sem compensação")
     void rejectedInvoiceLeavesApprovedPaymentWithoutCompensation() {
         doThrow(new InvoiceIntegrationException("Emissão recusada"))
                 .when(invoiceGateway).issue(any(), any(), any());
@@ -88,6 +74,7 @@ class BadPaymentInvoiceIntegrationTest {
     }
 
     @Test
+    @DisplayName("Indicador ruim: retry após timeout ambíguo duplica pagamento e emissão")
     void retryAfterAmbiguousTimeoutDuplicatesPaymentAndInvoice() {
         List<Long> invoicesIssuedRemotely = new ArrayList<>();
         doAnswer(invocation -> {
@@ -106,5 +93,20 @@ class BadPaymentInvoiceIntegrationTest {
         assertEquals(2, repository.count());
         assertEquals(2, invoicesIssuedRemotely.size());
         assertNotEquals(invoicesIssuedRemotely.get(0), invoicesIssuedRemotely.get(1));
+    }
+
+    @Test
+    @DisplayName("Indicador ruim: número da nota emitida com sucesso não é persistido")
+    void issuedInvoiceNumberIsDiscardedAfterSuccess() {
+        when(invoiceGateway.issue(any(), any(), any())).thenReturn(new InvoiceReceipt("nota-1"));
+
+        payments.recordPayment("ana", new BigDecimal("25.50"), PaymentStatus.APPROVED);
+
+        List<Object> persistedValues = jdbcTemplate.queryForList("SELECT * FROM workshop_showcase_payments")
+                .stream()
+                .flatMap(row -> row.values().stream())
+                .toList();
+        assertFalse(persistedValues.contains("nota-1"),
+                "A nota emitida (nota-1) não é armazenada em nenhuma coluna do pagamento");
     }
 }

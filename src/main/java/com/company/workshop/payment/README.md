@@ -12,10 +12,11 @@ já configurado no projeto.
 - `service/PaymentOperations`: contrato do registro e do relatório.
 - `service/BadPaymentService`: v1 propositalmente ruim, com pontos de melhoria no Javadoc.
 - `model`, `repository` e `integration`: classes organizadas por responsabilidade.
-- `PaymentOperationsContractTest`: verifica o comportamento pela interface.
+- `PaymentOperationsContractTest`: evidencia melhorias na validação de valores da v1.
 - `BadPaymentServiceQueryTest`: evidencia o N+1 contando SQL real do Hibernate.
 - `InvoiceGateway` e `SimulatedInvoiceGateway`: contrato fiscal e simulador de sucesso.
-- `BadPaymentInvoiceIntegrationTest`: demonstra falhas e duplicidade após timeout.
+- `BadPaymentInvoiceIntegrationTest`: demonstra recusa sem compensação, duplicidade após
+  timeout e descarte do número da nota emitida.
 
 A v1 usa nomes pouco expressivos, mistura responsabilidades, consulta novamente
 cada pagamento e procura clientes em uma lista a cada iteração. Com `n`
@@ -34,9 +35,12 @@ mas não desfaz uma emissão fiscal que já ocorreu.
 ## Dinâmica
 
 1. Leia a interface, a implementação e seus testes.
-2. Execute `mvn test -Dtest=PaymentOperationsContractTest,BadPaymentServiceQueryTest,BadPaymentInvoiceIntegrationTest`.
-3. Use o prompt abaixo para criar a v2, mantendo a v1 e seu teste de diagnóstico.
+2. Requer Java 21. Execute `mvn test "-Dtest=PaymentOperationsContractTest,BadPaymentServiceQueryTest,BadPaymentInvoiceIntegrationTest"`
+   (aspas necessárias no PowerShell). Esses testes passam hoje porque afirmam os problemas da v1.
+3. Use o prompt abaixo para criar a v2, mantendo a v1 e seus testes de diagnóstico.
 4. Compare o código e a quantidade de consultas; revise as sugestões da IA.
+5. Após a v2, rode `mvn test "-Dtest=PaymentOperations*Test,BadPaymentServiceQueryTest"` para
+   comparar: os testes de diagnóstico da v1 devem continuar verdes e os da v2 devem validar o contrato.
 
 ## Prompt para gerar a v2
 
@@ -61,10 +65,15 @@ Substitua a busca linear de clientes por uma agregação com mapa: processamento
 em O(n) esperado e espaço adicional O(k), onde k é o número de clientes
 aprovados distintos. Evite uma cópia integral da lista em cada iteração.
 
-Preserve os comportamentos: validação, precisão com BigDecimal, contagem de
-aprovados e recusados, exclusão de valores recusados das somas e mapa imutável.
+Preserve os comportamentos: precisão com BigDecimal, contagem de aprovados e
+recusados, exclusão de valores recusados das somas e mapa imutável.
 Não altere a política de identificar clientes por igualdade exata de strings.
 O resultado vazio deve ter contadores e total zerados e mapa vazio.
+Na validação, valores equivalentes devem ser aceitos: 1.000 e 10.0000 valem o
+mesmo que 1.00 e 10.00. Normalize a escala antes de validar e rejeite apenas
+valores que não são representáveis em centavos (por exemplo, 1.001), mantendo os
+demais limites: positivo, até 99999999999999999.99, cliente de 1 a 255 caracteres
+e status obrigatório.
 
 Integração fiscal:
 - Para pagamentos aprovados, registre a necessidade de emissão e implemente um
@@ -90,12 +99,18 @@ Integração fiscal:
   Documente que tentativas via método legado não podem ser deduplicadas com
   segurança. Trate a janela de falha entre sucesso remoto e gravação do recibo.
 
-Registre somente a v2 como bean de PaymentOperations no contexto da aplicação;
-a v1 deve continuar instanciável nos testes. Execute o mesmo contrato funcional
-contra a v2 e preserve o teste que comprova o N+1 da v1. Acrescente teste de
-integração com H2 que conte SQL efetivamente executado pelo Hibernate e comprove
-uma única consulta do relatório para zero e para vários pagamentos; não valide
-apenas chamadas a mocks. Mantenha os testes existentes passando.
+Registre somente a v2 como bean de PaymentOperations no contexto da aplicação:
+remova @Service da v1 (ou use outro mecanismo), mantendo-a instanciável nos
+testes. Crie PaymentOperationsV2ContractTest com os cenários funcionais que a v1
+não atende de propósito: relatório vazio com totais zerados, soma apenas de
+aprovados agrupada por cliente, somente recusados com totais zerados, validação
+de entradas inválidas e aceitação de valores equivalentes como 1.000. Esses
+testes devem passar contra a v2 e não devem ser executados contra a v1.
+Acrescente teste de integração com H2 que conte SQL efetivamente executado pelo
+Hibernate e comprove uma única consulta do relatório para zero e para vários
+pagamentos; não valide apenas chamadas a mocks. Mantenha os testes de diagnóstico
+da v1 (BadPaymentServiceQueryTest, BadPaymentInvoiceIntegrationTest e
+PaymentOperationsContractTest) passando contra a v1.
 
 Mantenha BadPaymentInvoiceIntegrationTest apontando para a v1. Adicione testes
 da v2 com H2 e gateway controlável para sucesso, recusa, falha transitória,
